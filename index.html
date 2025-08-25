@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homenagem ao Dia dos Pais</title>
+  <link rel="icon" type="image/png" href="https://i.imgur.com/zEN8HGn.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --ink: #0f172a;
+      --primary: #0f4c81;
+      --primary-2: #8ec5ff;
+      --card: #0f172a;
+      --muted: #475569;
+      --radius: 18px;
+      --shadow: 0 12px 28px rgba(2,6,23,.18);
+      --carousel-bg: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+      --carousel-border: linear-gradient(45deg, #2563eb, #60a5fa, #93c5fd, #dbeafe);
+      --polaroid-bg: #fefefe;
+      --polaroid-shadow: 0 4px 8px rgba(0,0,0,0.2), 0 6px 20px rgba(0,0,0,0.15);
+      --photo-carousel-bg: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+      --polaroid-string: linear-gradient(to bottom, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      --pin-color: #FFD700;
+    }
+    
+    * { 
+      box-sizing: border-box; 
+    }
+    
+    html, body { 
+      margin: 0; 
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      color: var(--ink); 
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(147, 197, 253, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(30, 58, 138, 0.05) 0%, transparent 50%),
+        linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%, #f8fafc 100%);
+      background-attachment: fixed;
+      overflow-x: hidden; 
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    
+    a { 
+      color: inherit; 
+      text-decoration: none; 
+    }
+    
+    .container { 
+      width: min(1400px, 95%); 
+      margin: 0 auto; 
+      position: relative; 
+      z-index: 1; 
+    }
+    
+    header { 
+      padding: 32px 0 16px 0; 
+      text-align: center; 
+    }
+    
+    .header-image { 
+      display: flex; 
+      justify-content: center; 
+      margin-bottom: 24px; 
+    }
+    
+    .circular-header {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(147,197,253,0.1)) padding-box,
+                  var(--carousel-border) border-box;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(59, 130, 246, 0.1);
+      animation: jump 2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    
+    .circular-header:hover { 
+      transform: scale(1.05); 
+    }
+    
+    @keyframes jump {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    h1 { 
+      margin: 16px 0 12px 0; 
+      font-size: clamp(28px, 4vw, 42px); 
+      color: var(--primary); 
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    
+    h2 { 
+      margin: 24px 0 16px; 
+      font-size: 28px; 
+      color: #fff; 
+      text-align: center; 
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    
+    .lead { 
+      margin: 0 auto 20px; 
+      color: var(--muted); 
+      max-width: 780px; 
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+    
+    .carousel-wrap { 
+      position: relative; 
+      margin: 32px auto 56px; 
+      padding: 24px; 
+      border-radius: 32px; 
+      background: var(--carousel-bg); 
+      box-shadow: var(--shadow), 0 0 0 1px rgba(59, 130, 246, 0.1); 
+    }
+    
+    .photo-carousel.carousel-wrap {
+      background: var(--photo-carousel-bg);
+      background-size: 200% 200%;
+      animation: backgroundMove 8s ease-in-out infinite;
+    }
+    
+    @keyframes backgroundMove {
+      0%, 100% { background-position: 0% 50%; }
+      25% { background-position: 100% 50%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+    }
+    
+    .photo-carousel .frame {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06)) padding-box,
+                  var(--carousel-border) border-box;
+      backdrop-filter: blur(12px);
+    }
+    
+    .viewport { 
+      overflow: hidden; 
+      border-radius: 24px; 
+      position: relative; 
+    }
+    
+    .frame {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06)) padding-box,
+                  var(--carousel-border) border-box;
+      border: 4px solid transparent;
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 24px 48px rgba(15,76,129,0.3);
+      backdrop-filter: blur(12px);
+    }
+    
+    .track { 
+      display: flex; 
+      transition: transform 0.3s ease; 
+    }
+    
+    .slide { 
+      flex: 0 0 calc(25% - 12px); 
+      margin-right: 12px; 
+      width: calc(25% - 12px); 
+      min-width: 280px; 
+      padding: 20px; 
+    }
+    
+    .tile { 
+      position: relative; 
+      aspect-ratio: 16/9; 
+      border-radius: 20px; 
+      overflow: hidden; 
+      background: #0b1220; 
+      display: grid; 
+      place-items: center; 
+      cursor: pointer; 
+      border: 3px solid transparent;
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(147,197,253,0.1)) padding-box,
+                  linear-gradient(45deg, #2563eb, #60a5fa, #93c5fd) border-box;
+      transition: transform 0.2s ease;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.15);
+    }
+    
+    .tile:hover { 
+      transform: translateY(-6px) scale(1.02); 
+      box-shadow: 0 16px 40px rgba(37,99,235,0.25); 
+    }
+    
+    .tile img, .tile .video-thumbnail { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.2s ease;
+      image-rendering: auto;
+    }
+    
+    .tile:hover img, .tile:hover .video-thumbnail { 
+      transform: scale(1.05); 
+    }
+    
+    .tile .label { 
+      position: absolute; 
+      left: 16px; 
+      bottom: 16px; 
+      background: rgba(255,255,255,.16); 
+      color: #fff; 
+      padding: 8px 12px; 
+      border-radius: 999px; 
+      font-size: 14px; 
+      font-weight: 500;
+      backdrop-filter: blur(8px); 
+    }
+    
+    .tile .play { 
+      position: absolute; 
+      width: 120px; 
+      height: 120px; 
+      border-radius: 999px; 
+      display: grid; 
+      place-items: center; 
+      background: rgba(255,255,255,.25); 
+      border: 4px solid rgba(255,255,255,.9); 
+      color: #fff; 
+      font-size: 50px; 
+      backdrop-filter: blur(8px); 
+      transition: transform .2s; 
+    }
+    
+    .tile:hover .play { 
+      transform: scale(1.08); 
+    }
+
+    .arrow { 
+      position: absolute; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      border: 0; 
+      width: 64px; 
+      height: 64px; 
+      border-radius: 50%; 
+      display: grid; 
+      place-items: center; 
+      font-size: 24px; 
+      color: #fff; 
+      background: linear-gradient(135deg, rgba(30,64,175,0.8), rgba(59,130,246,0.8)); 
+      cursor: pointer; 
+      z-index: 100; 
+      transition: all 0.3s ease; 
+      box-shadow: 0 8px 20px rgba(30,64,175,0.3); 
+      font-weight: 600;
+      opacity: 1;
+    }
+    
+    .arrow:hover { 
+      background: linear-gradient(135deg, #1d4ed8, #2563eb); 
+      transform: translateY(-50%) scale(1.1); 
+      box-shadow: 0 12px 30px rgba(30,64,175,0.4); 
+    }
+    
+    .arrow:active { 
+      transform: translateY(-50%) scale(0.95); 
+    }
+    
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+    
+    .arrow:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .photo-carousel .slide {
+      flex: 0 0 calc(25% - 12px);
+      margin-right: 12px;
+      width: calc(25% - 12px);
+      min-width: 280px;
+      padding: 20px;
+      position: relative;
+      background: transparent;
+      border-radius: 8px;
+    }
+
+    .polaroid-container {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .polaroid-string {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 40px;
+      background: var(--polaroid-string);
+      border-radius: 1px;
+      box-shadow: 0 0 3px rgba(30, 64, 175, 0.3);
+      z-index: 1;
+    }
+
+    .polaroid-string::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, var(--pin-color) 40%, #FFA500 80%);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      z-index: 2;
+    }
+
+    .polaroid {
+      background: var(--polaroid-bg);
+      padding: 15px 15px 60px 15px;
+      border-radius: 2px;
+      box-shadow: var(--polaroid-shadow);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      transform-origin: top center;
+      animation: polaroidSway 3s ease-in-out infinite;
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 15px 35px rgba(0,0,0,0.2);
+      animation-play-state: paused;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 1px;
+      display: block;
+      background: #f5f5f5;
+      image-rendering: auto;
+    }
+
+    .photo-carousel .slide:nth-child(odd) .polaroid {
+      animation: polaroidSwayRight 3.5s ease-in-out infinite;
+    }
+
+    .photo-carousel .slide:nth-child(3n) .polaroid {
+      animation: polaroidSwayLeft 2.8s ease-in-out infinite;
+    }
+
+    @keyframes polaroidSway {
+      0%, 100% { 
+        transform: rotate(-2deg) translateY(0px);
+      }
+      25% { 
+        transform: rotate(1deg) translateY(-2px);
+      }
+      50% { 
+        transform: rotate(-1deg) translateY(-1px);
+      }
+      75% { 
+        transform: rotate(2deg) translateY(-3px);
+      }
+    }
+
+    @keyframes polaroidSwayRight {
+      0%, 100% { 
+        transform: rotate(1.5deg) translateY(-1px);
+      }
+      25% { 
+        transform: rotate(-2deg) translateY(-3px);
+      }
+      50% { 
+        transform: rotate(2deg) translateY(0px);
+      }
+      75% { 
+        transform: rotate(-1deg) translateY(-2px);
+      }
+    }
+
+    @keyframes polaroidSwayLeft {
+      0%, 100% { 
+        transform: rotate(-1.8deg) translateY(-2px);
+      }
+      25% { 
+        transform: rotate(2.2deg) translateY(-1px);
+      }
+      50% { 
+        transform: rotate(-2deg) translateY(-3px);
+      }
+      75% { 
+        transform: rotate(1.5deg) translateY(0px);
+      }
+    }
+
+    .video-carousel .slide {
+      flex: 0 0 100%;
+      margin-right: 0;
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .video-carousel .tile {
+      border: 4px solid transparent;
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(147,197,253,0.1)) padding-box,
+                  linear-gradient(45deg, #2563eb, #60a5fa, #93c5fd) border-box;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      box-shadow: 0 12px 40px rgba(37,99,235,0.2);
+      border-radius: 24px;
+    }
+    
+    .video-carousel .tile:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(37,99,235,0.35);
+    }
+    
+    .video-carousel .tile img, .video-carousel .tile .video-thumbnail {
+      object-fit: cover;
+      background: transparent;
+      transition: transform 0.3s ease;
+      image-rendering: auto;
+    }
+    
+    .video-carousel .tile:hover img, .video-carousel .tile:hover .video-thumbnail {
+      transform: scale(1.03);
+    }
+
+    .video-carousel .tile .play {
+      width: 120px;
+      height: 120px;
+      font-size: 50px;
+      background: rgba(255,255,255,.25);
+      border: 4px solid rgba(255,255,255,.9);
+      backdrop-filter: blur(10px);
+    }
+
+    .video-carousel .tile .label {
+      font-size: 18px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,.94); 
+      display: none; 
+      align-items: center; 
+      justify-content: center; 
+      z-index: 50; 
+      backdrop-filter: blur(8px);
+    }
+    
+    .lightbox.open { display: flex; }
+    
+    .lb-inner { 
+      position: relative; 
+      max-width: 95vw;
+      max-height: 95vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .lb-frame { 
+      width: 100%; 
+      height: 100%;
+      background: transparent; 
+      border-radius: 16px; 
+      overflow: hidden; 
+      box-shadow: 0 24px 64px rgba(0,0,0,.7); 
+      position: relative; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    
+    .lb-frame img { 
+      max-width: 95vw; 
+      max-height: 95vh;
+      width: auto;
+      height: auto;
+      border: 0; 
+      display: block; 
+      object-fit: contain;
+      image-rendering: auto;
+    }
+
+    .lb-frame.video-frame {
+      width: 85vw;
+      height: calc(85vw * (9 / 16));
+      max-width: 1200px;
+      max-height: calc(1200px * (9 / 16));
+    }
+
+    .lb-frame.video-frame iframe {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .lb-error { 
+      color: #fff; 
+      text-align: center; 
+      padding: 20px; 
+      font-size: 18px; 
+      background: rgba(255, 0, 0, 0.3); 
+      border-radius: 8px; 
+      margin: 20px;
+    }
+    
+    .lb-error a {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+    
+    .lb-close, .lb-arrow { 
+      position: absolute; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center;
+      justify-content: center; 
+      color: #fff; 
+      background: linear-gradient(135deg, rgba(0,0,0,.75), rgba(30,41,59,.85)); 
+      cursor: pointer; 
+      z-index: 100; 
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,.2);
+      box-shadow: 0 4px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    
+    .lb-close { 
+      top: 20px; 
+      right: 20px; 
+      width: 56px; 
+      height: 56px; 
+      font-size: 24px; 
+      font-weight: 400;
+    }
+    
+    .lb-close:hover {
+      background: linear-gradient(135deg, rgba(239,68,68,.9), rgba(220,38,38,.95));
+      box-shadow: 0 6px 25px rgba(239,68,68,.4), inset 0 1px 0 rgba(255,255,255,.2);
+      transform: scale(1.05);
+    }
+    
+    .lb-close:active {
+      transform: scale(0.95);
+    }
+    
+    .lb-arrow { 
+      top: 50%; 
+      transform: translateY(-50%); 
+      width: 64px; 
+      height: 64px; 
+      font-size: 28px; 
+    }
+    
+    .lb-arrow:hover { 
+      background: linear-gradient(135deg, rgba(59,130,246,.9), rgba(37,99,235,.95)); 
+      border-color: rgba(255,255,255,.4);
+      transform: translateY(-50%) scale(1.05);
+      box-shadow: 0 6px 25px rgba(59,130,246,.4), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    
+    .lb-arrow:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+    
+    .lb-arrow.left { left: 10px; }
+    .lb-arrow.right { right: 10px; }
+
+    @media (max-width: 640px) {
+      .photo-carousel .slide {
+        flex: 0 0 calc(50% - 8px); /* Show 2 polaroids per row */
+        width: calc(50% - 8px);
+        min-width: unset; /* Allow full width for 2 items */
+        margin-right: 8px;
+        padding: 12px; /* Reduced padding for tighter layout */
+      }
+      
+      .polaroid-container {
+        width: 100%;
+      }
+
+      .polaroid {
+        padding: 8px 8px 24px 8px; /* Reduced padding to minimize white space */
+        box-shadow: var(--polaroid-shadow);
+      }
+
+      .polaroid img {
+        height: 120px; /* Smaller height for compact polaroids */
+        object-fit: contain;
+        width: 100%;
+      }
+
+      .polaroid-string {
+        height: 24px; /* Scaled down to match smaller polaroid */
+        top: -18px;
+      }
+
+      .polaroid-string::before {
+        top: -8px;
+        width: 8px;
+        height: 8px;
+      }
+      
+      .video-carousel .slide {
+        flex: 0 0 100%;
+        width: 100%;
+        margin-right: 0;
+        padding: 12px;
+      }
+      
+      .video-carousel .tile {
+        max-width: 100%;
+        aspect-ratio: 16/9;
+      }
+
+      .video-carousel .tile .play {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+      }
+
+      .video-carousel .tile .label {
+        font-size: 16px;
+        padding: 12px 16px;
+      }
+      
+      .arrow { 
+        width: 48px; 
+        height: 48px; 
+        font-size: 20px; 
+      }
+      
+      .arrow.left { left: 5px; }
+      .arrow.right { right: 5px; }
+      
+      .slide { padding: 8px; }
+      
+      .lb-inner { 
+        max-width: 98vw; 
+        max-height: 98vh; 
+      }
+      
+      .lb-frame img {
+        max-width: 98vw;
+        max-height: 98vh;
+      }
+      
+      .lb-frame.video-frame { 
+        width: 90vw;
+        height: calc(90vw * (9 / 16));
+        max-width: 800px;
+        max-height: calc(800px * (9 / 16));
+      }
+      
+      .lb-arrow { 
+        width: 52px; 
+        height: 52px; 
+        font-size: 22px; 
+      }
+      
+      #videoLightbox .lb-arrow { 
+        display: none; /* Keep arrows hidden for video lightbox */
+      }
+      
+      .lb-arrow.left { left: 5px; }
+      .lb-arrow.right { right: 5px; }
+      
+      .lb-close { 
+        top: 15px; 
+        right: 15px; 
+        width: 48px; 
+        height: 48px; 
+        font-size: 20px; 
+      }
+      
+      .circular-header { 
+        width: 140px; 
+        height: 140px; 
+      }
+      
+      .thank-you-section {
+        padding: 24px 20px;
+        margin-top: 32px;
+      }
+      
+      .thank-you-section h2 {
+        font-size: 28px;
+      }
+      
+      .thank-you-text {
+        font-size: 18px;
+      }
+      
+      .thank-you-text p {
+        text-align: justify; /* Justify text */
+        word-spacing: normal; /* Normalize spacing */
+        letter-spacing: normal; /* Ensure consistent character spacing */
+        hyphens: none; /* Remove hyphenation */
+        word-break: normal; /* Prevent word splitting */
+        overflow-wrap: break-word; /* Wrap whole words */
+      }
+      
+      h1 {
+        font-size: clamp(24px, 6vw, 36px);
+      }
+      
+      .lead {
+        font-size: 16px;
+      }
+      
+      .thank-you-image {
+        max-width: 600px;
+      }
+    }
+
+    .heart { 
+      position: absolute; 
+      pointer-events: none; 
+      user-select: none; 
+      animation-name: rise; 
+      animation-timing-function: linear; 
+      animation-fill-mode: forwards; 
+    }
+    
+    @keyframes rise { 
+      0% { transform: translateY(0) scale(1); opacity: 1; } 
+      100% { transform: translateY(-400px) scale(1.5); opacity: 0; } 
+    }
+
+    .thank-you-section {
+      margin-top: 48px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 8px 32px rgba(15, 76, 129, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    
+    .thank-you-section h2 {
+      color: var(--primary);
+      margin-bottom: 24px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    
+    .thank-you-image {
+      display: inline-block;
+      border: 6px solid var(--primary);
+      border-radius: 24px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 1000px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 76, 129, 0.2);
+    }
+    
+    .thank-you-image img {
+      width: 100%;
+      display: block;
+    }
+    
+    .thank-you-text {
+      margin-top: 32px;
+      color: var(--ink);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+      font-size: 20px;
+      font-weight: 400;
+    }
+    
+    .thank-you-text p {
+      margin-bottom: 24px;
+      text-align: justify;
+    }
+    
+    .thank-you-text p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .signature {
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 32px;
+      font-size: 20px;
+    }
+    
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 32px 0 56px;
+      font-size: 15px;
+      font-weight: 400;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      margin-top: 48px;
+      border-top: 1px solid rgba(59, 130, 246, 0.1);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body>
+
+<header class="container">
+  <div class="header-image">
+    <img src="https://i.imgur.com/zEN8HGn.png" alt="Header Image" class="circular-header">
+  </div>
+  <h1>Homenagem ao Dia dos Pais</h1>
+  <p class="lead">Confira os melhores momentos da nossa festinha: vídeos, fotos, dinâmicas divertidas, muita música e momentos de pura alegria!</p>
+</header>
+
+<section class="container carousel-wrap photo-carousel">
+  <h2>Imagens</h2>
+  <button class="arrow left" id="photoPrev">❮</button>
+  <div class="viewport frame">
+    <div class="track" id="photoTrack">
+    </div>
+  </div>
+  <button class="arrow right" id="photoNext">❯</button>
+</section>
+
+<section class="container carousel-wrap video-carousel">
+  <h2>Vídeos</h2>
+  <button class="arrow left" id="videoPrev">❮</button>
+  <div class="viewport frame">
+    <div class="track" id="videoTrack">
+    </div>
+  </div>
+  <button class="arrow right" id="videoNext">❯</button>
+</section>
+
+<section class="container thank-you-section">
+  <h2>Agradecimentos</h2>
+  <div class="thank-you-image">
+    <img src="https://i.imgur.com/BoAcAar.jpeg" alt="Agradecimentos">
+  </div>
+  <div class="thank-you-text">
+    <p>A direção e coordenação da creche gostaria de expressar sua gratidão a todos os pais ou familiares que participaram do nosso evento do Dia dos Pais. Foi um momento especial, repleto de alegria, música, brincadeiras e dinâmicas divertidas, que tornou o encontro inesquecível.</p>
+    
+    <p>Este evento só foi possível graças à colaboração de todos: aos pais e familiares que ajudaram a tornar cada detalhe especial e aos nossos funcionários, cuja dedicação e empenho garantiram que tudo acontecesse da melhor forma.</p>
+    
+    <p>Mesmo aqueles que não puderam estar presentes, saibam que seu apoio e carinho são sempre reconhecidos e fundamentais para que momentos como este se tornem realidade.</p>
+    
+    <p>Esperamos poder nos encontrar mais vezes, celebrando juntos momentos de união e alegria.</p>
+  </div>
+  <p class="signature">Agradece, Direção e Coordenação</p>
+</section>
+
+<footer class="container">
+  Copyright © 2025 Raí Antonio. Todos os direitos reservados.
+</footer>
+
+<div class="lightbox" id="photoLightbox">
+  <div class="lb-inner">
+    <div class="lb-frame" id="photoLbFrame"></div>
+    <div class="lb-close" id="photoLbClose">×</div>
+    <div class="lb-arrow left" id="photoLbPrev">❮</div>
+    <div class="lb-arrow right" id="photoLbNext">❯</div>
+  </div>
+</div>
+
+<div class="lightbox" id="videoLightbox">
+  <div class="lb-inner">
+    <div class="lb-frame video-frame" id="videoLbFrame"></div>
+    <div class="lb-close" id="videoLbClose">×</div>
+    <div class="lb-arrow left" id="videoLbPrev">❮</div>
+    <div class="lb-arrow right" id="videoLbNext">❯</div>
+  </div>
+</div>
+
+<script>
+  const videoUrls = [
+    { url: "https://youtube.com/shorts/Gt01H6CO5pM?si=Hw3b03NsjxjpkFlG", watchUrl: "https://youtube.com/shorts/Gt01H6CO5pM", title: "Abertura", thumbnail: "https://img.youtube.com/vi/Gt01H6CO5pM/maxresdefault.jpg" },
+    { url: "https://youtu.be/WpqgIGi9C1o?si=OksKp8OJyiXVqkuS", watchUrl: "https://youtu.be/WpqgIGi9C1o", title: "Mensagem", thumbnail: "https://img.youtube.com/vi/WpqgIGi9C1o/maxresdefault.jpg" },
+    { url: "https://youtu.be/uTu45mXGN3o?si=9dWLNl-bhXkkG79D", watchUrl: "https://youtu.be/uTu45mXGN3o", title: "Dinâmica", thumbnail: "https://img.youtube.com/vi/uTu45mXGN3o/maxresdefault.jpg" },
+    { url: "https://youtu.be/4yC_IlS03gw?si=tPsh8XYZKHqX89pf", watchUrl: "https://youtu.be/4yC_IlS03gw", title: "Dinâmica", thumbnail: "https://img.youtube.com/vi/4yC_IlS03gw/maxresdefault.jpg" },
+    { url: "https://youtu.be/PXY2HJz2GMc?si=Y0oqzQDcGB8Y80-_", watchUrl: "https://youtu.be/PXY2HJz2GMc", title: "Dinâmica", thumbnail: "https://img.youtube.com/vi/PXY2HJz2GMc/maxresdefault.jpg" },
+    { url: "https://youtu.be/xyUd5Ad_7t8?si=tk70XAIetZTTvrED", watchUrl: "https://youtu.be/xyUd5Ad_7t8", title: "Dinâmica", thumbnail: "https://img.youtube.com/vi/xyUd5Ad_7t8/hqdefault.jpg" },
+    { url: "https://www.youtube.com/embed/zf_jWHQBGY4", watchUrl: "https://youtu.be/zf_jWHQBGY4", title: "Dinâmica", thumbnail: "https://img.youtube.com/vi/zf_jWHQBGY4/maxresdefault.jpg" },
+    { url: "https://youtube.com/shorts/ur_wPaA7iCI?si=8kfAVBA0OExUroHf", watchUrl: "https://youtube.com/shorts/ur_wPaA7iCI", title: "Mensagem", thumbnail: "https://img.youtube.com/vi/ur_wPaA7iCI/maxresdefault.jpg" },
+    { url: "https://youtube.com/shorts/nhvtuR5ld5w?si=E3_FmaCdeZaDYnjz", watchUrl: "https://youtube.com/shorts/nhvtuR5ld5w", title: "Ganhadores", thumbnail: "https://img.youtube.com/vi/nhvtuR5ld5w/maxresdefault.jpg" },
+    { url: "https://drive.google.com/file/d/1NnsnFvl3sNRc-uINhapB5egk1hlDs1rI/view?usp=sharing", watchUrl: "https://drive.google.com/file/d/1NnsnFvl3sNRc-uINhapB5egk1hlDs1rI/view?usp=sharing", title: "Vídeo em homenagem ao Dia dos Pais", thumbnail: "https://drive.google.com/thumbnail?id=1NnsnFvl3sNRc-uINhapB5egk1hlDs1rI&sz=w1920" }
+  ];
+
+  function getYouTubeVideoId(url) {
+    const cleanUrl = url.split('?')[0];
+    const regex = /(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = cleanUrl.match(regex);
+    if (match) {
+      console.log(`Video ID extracted: ${match[1]} from URL: ${cleanUrl}`);
+      return match[1];
+    }
+    console.error(`Failed to extract video ID from URL: ${cleanUrl}`);
+    return null;
+  }
+
+  const photoImages = [
+    "https://i.imgur.com/npd2xbE.jpeg", "https://i.imgur.com/Rz1EE6r.jpeg", "https://i.imgur.com/jQbBdPy.jpeg",
+    "https://i.imgur.com/GMr9yPQ.jpeg", "https://i.imgur.com/DVilArl.jpeg", "https://i.imgur.com/UkNmONL.jpeg",
+    "https://i.imgur.com/TCh5OUJ.jpeg", "https://i.imgur.com/jnYcSaV.jpeg", "https://i.imgur.com/MMun3Mh.jpeg",
+    "https://i.imgur.com/AG4vkMw.jpeg", "https://i.imgur.com/awZ2cnt.jpeg", "https://i.imgur.com/c3hYDdg.jpeg",
+    "https://i.imgur.com/fzvsxN7.jpeg", "https://i.imgur.com/aJn1k9L.jpeg", "https://i.imgur.com/0ohQNA3.jpeg",
+    "https://i.imgur.com/QvdkBco.jpeg", "https://i.imgur.com/khJGr6Z.jpeg", "https://i.imgur.com/kP2LdBi.jpeg",
+    "https://i.imgur.com/N3sh5xk.jpeg", "https://i.imgur.com/T4gA2Ta.jpeg", "https://i.imgur.com/skduvG2.jpeg",
+    "https://i.imgur.com/6dergIf.jpeg", "https://i.imgur.com/DgveHAu.jpeg", "https://i.imgur.com/SUidDPv.jpeg",
+    "https://i.imgur.com/6PCzaji.jpeg", "https://i.imgur.com/Q3Y5uVz.jpeg", "https://i.imgur.com/AVaoNQh.jpeg",
+    "https://i.imgur.com/OPyhq9M.jpeg", "https://i.imgur.com/PCLXaGM.jpeg", "https://i.imgur.com/gv2Xuri.jpeg",
+    "https://i.imgur.com/YX0FQ8s.jpeg", "https://i.imgur.com/6A70aFv.jpeg", "https://i.imgur.com/66HrvyT.jpeg",
+    "https://i.imgur.com/mdH48Jk.jpeg", "https://i.imgur.com/OxwLo3Z.jpeg", "https://i.imgur.com/9r8pOzR.jpeg",
+    "https://i.imgur.com/bDSTuN5.jpeg", "https://i.imgur.com/NMh1s5k.jpeg", "https://i.imgur.com/lZQPZyM.jpeg",
+    "https://i.imgur.com/dammaHh.jpeg", "https://i.imgur.com/xlaiosm.jpeg", "https://i.imgur.com/4aDfgCA.jpeg",
+    "https://i.imgur.com/SOT85Q8.jpeg", "https://i.imgur.com/Egjm5TU.jpeg", "https://i.imgur.com/zMiJZh2.jpeg",
+    "https://i.imgur.com/xZwu7FK.jpeg", "https://i.imgur.com/zKB5sD1.jpeg", "https://i.imgur.com/XrWX8hY.jpeg",
+    "https://i.imgur.com/XoUUIIp.jpeg", "https://i.imgur.com/pYviwjf.jpeg", "https://i.imgur.com/g25uPzc.jpeg",
+    "https://i.imgur.com/gI2GhA2.jpeg", "https://i.imgur.com/xJn13Bs.jpeg", "https://i.imgur.com/t5lRh0y.jpeg",
+    "https://i.imgur.com/TIgF41F.jpeg", "https://i.imgur.com/5uDIQBZ.jpeg", "https://i.imgur.com/EOJXdTh.jpeg",
+    "https://i.imgur.com/YT5V2n8.jpeg", "https://i.imgur.com/doBHM3r.jpeg", "https://i.imgur.com/eyGpSJF.jpeg",
+    "https://i.imgur.com/Pga0rpE.jpeg", "https://i.imgur.com/xgiK5w9.jpeg", "https://i.imgur.com/3gEJR96.jpeg",
+    "https://i.imgur.com/AIHYfbd.jpeg", "https://i.imgur.com/a02Djs9.jpeg", "https://i.imgur.com/ql9qqMT.jpeg",
+    "https://i.imgur.com/rFj97NO.jpeg", "https://i.imgur.com/SAAhwK6.jpeg", "https://i.imgur.com/B6UQbCQ.jpeg",
+    "https://i.imgur.com/0R7HYea.jpeg", "https://i.imgur.com/NAirjHl.jpeg", "https://i.imgur.com/Vq1RbfK.jpeg",
+    "https://i.imgur.com/moxqIXm.jpeg", "https://i.imgur.com/rjc6wgu.jpeg", "https://i.imgur.com/ssH5lc1.jpeg",
+    "https://i.imgur.com/TbGMeKF.jpeg", "https://i.imgur.com/RwBtAQj.jpeg", "https://i.imgur.com/KWWTMRH.jpeg",
+    "https://i.imgur.com/tQOEzyJ.jpeg", "https://i.imgur.com/5XfY6hg.jpeg", "https://i.imgur.com/Hudworb.jpeg",
+    "https://i.imgur.com/l0Gxhan.jpeg"
+  ];
+
+  const photoTrack = document.getElementById('photoTrack');
+  
+  photoImages.forEach((src, index) => {
+    const div = document.createElement('div');
+    div.className = 'slide';
+    div.dataset.src = src;
+    div.innerHTML = `
+      <div class="polaroid-container">
+        <div class="polaroid-string"></div>
+        <div class="polaroid">
+          <img src="${src}" alt="Foto ${index + 1}" loading="lazy"/>
+        </div>
+      </div>
+    `;
+    photoTrack.appendChild(div);
+  });
+
+  const photoPrev = document.getElementById('photoPrev');
+  const photoNext = document.getElementById('photoNext');
+  let photoIndex = 0;
+
+  function getVisiblePhotoItems() {
+    return window.innerWidth <= 640 ? 2 : 4;
+  }
+
+  function updatePhotoCarousel() {
+    const visibleCount = getVisiblePhotoItems();
+    const slideWidth = photoTrack.children[0] ? photoTrack.children[0].offsetWidth + 12 : 0;
+    const maxIndex = Math.max(0, photoTrack.children.length - visibleCount);
+    photoIndex = Math.min(photoIndex, maxIndex);
+    
+    photoTrack.style.transition = 'transform 0.3s ease';
+    photoTrack.style.willChange = 'transform';
+    requestAnimationFrame(() => {
+      photoTrack.style.transform = `translateX(${-photoIndex * slideWidth}px)`;
+      photoTrack.style.willChange = 'auto';
+    });
+    
+    photoPrev.disabled = photoIndex === 0;
+    photoNext.disabled = photoIndex >= maxIndex;
+  }
+
+  photoPrev.addEventListener('click', () => {
+    const visibleCount = getVisiblePhotoItems();
+    photoIndex = Math.max(photoIndex - visibleCount, 0);
+    updatePhotoCarousel();
+  });
+
+  photoNext.addEventListener('click', () => {
+    const visibleCount = getVisiblePhotoItems();
+    const maxIndex = Math.max(0, photoTrack.children.length - visibleCount);
+    photoIndex = Math.min(photoIndex + visibleCount, maxIndex);
+    updatePhotoCarousel();
+  });
+
+  window.addEventListener('resize', updatePhotoCarousel);
+
+  const photoLb = document.getElementById('photoLightbox');
+  const photoLbFrame = document.getElementById('photoLbFrame');
+  const photoLbClose = document.getElementById('photoLbClose');
+  const photoLbPrev = document.getElementById('photoLbPrev');
+  const photoLbNext = document.getElementById('photoLbNext');
+  let currentPhotoIndex = 0;
+
+  function openPhoto(i) {
+    currentPhotoIndex = i;
+    const imgSrc = photoTrack.children[i].dataset.src;
+    photoLbFrame.innerHTML = `<img src="${imgSrc}" style="max-width:95vw;max-height:95vh;width:auto;height:auto;object-fit:contain;">`;
+    photoLb.classList.add('open');
+  }
+
+  Array.from(photoTrack.children).forEach((slide, i) => {
+    slide.addEventListener('click', () => openPhoto(i));
+  });
+
+  photoLbClose.addEventListener('click', () => {
+    photoLb.classList.remove('open');
+  });
+
+  photoLb.addEventListener('click', (e) => {
+    if (e.target === photoLb) photoLbClose.click();
+  });
+
+  photoLbPrev.addEventListener('click', () => {
+    currentPhotoIndex = (currentPhotoIndex - 1 + photoTrack.children.length) % photoTrack.children.length;
+    openPhoto(currentPhotoIndex);
+  });
+
+  photoLbNext.addEventListener('click', () => {
+    currentPhotoIndex = (currentPhotoIndex + 1) % photoTrack.children.length;
+    openPhoto(currentPhotoIndex);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!photoLb.classList.contains('open')) return;
+    e.preventDefault();
+    if (e.key === 'Escape') photoLbClose.click();
+    if (e.key === 'ArrowLeft') photoLbPrev.click();
+    if (e.key === 'ArrowRight') photoLbNext.click();
+  });
+
+  const videoTrack = document.getElementById('videoTrack');
+  
+  videoUrls.forEach((video, index) => {
+    const videoId = getYouTubeVideoId(video.url);
+    const div = document.createElement('div');
+    div.className = 'slide';
+    if (videoId) {
+      div.dataset.type = 'youtube';
+      div.dataset.id = videoId;
+      div.dataset.watchUrl = video.watchUrl;
+      div.dataset.title = video.title;
+      div.innerHTML = `
+        <div class="tile">
+          <img src="${video.thumbnail}" class="video-thumbnail" alt="${video.title}" loading="lazy"/>
+          <div class="play">▶</div>
+          <span class="label">${video.title}</span>
+        </div>
+      `;
+    } else {
+      div.dataset.type = 'googledrive';
+      div.dataset.id = video.url.match(/\/d\/(.+?)\//)?.[1] || '';
+      div.dataset.watchUrl = video.watchUrl;
+      div.dataset.title = video.title;
+      div.innerHTML = `
+        <div class="tile">
+          <img src="${video.thumbnail}" class="video-thumbnail" alt="${video.title}" loading="lazy"/>
+          <div class="play">▶</div>
+          <span class="label">${video.title}</span>
+        </div>
+      `;
+    }
+    videoTrack.appendChild(div);
+  });
+
+  const videoSlides = Array.from(videoTrack.querySelectorAll('.slide'));
+  const videoPrev = document.getElementById('videoPrev');
+  const videoNext = document.getElementById('videoNext');
+  let videoIndex = 0;
+
+  function updateVideoCarousel() {
+    const slideWidth = videoSlides[0] ? videoSlides[0].offsetWidth : 0;
+    const maxIndex = Math.max(0, videoSlides.length - 1);
+    videoIndex = Math.min(videoIndex, maxIndex);
+    
+    videoTrack.style.transition = 'transform 0.3s ease';
+    videoTrack.style.willChange = 'transform';
+    requestAnimationFrame(() => {
+      videoTrack.style.transform = `translateX(${-videoIndex * slideWidth}px)`;
+      videoTrack.style.willChange = 'auto';
+    });
+    
+    videoPrev.disabled = videoIndex === 0;
+    videoNext.disabled = videoIndex >= maxIndex;
+  }
+
+  videoPrev.addEventListener('click', () => {
+    videoIndex = Math.max(videoIndex - 1, 0);
+    updateVideoCarousel();
+  });
+
+  videoNext.addEventListener('click', () => {
+    const maxIndex = Math.max(0, videoSlides.length - 1);
+    videoIndex = Math.min(videoIndex + 1, maxIndex);
+    updateVideoCarousel();
+  });
+
+  window.addEventListener('resize', updateVideoCarousel);
+
+  const videoLb = document.getElementById('videoLightbox');
+  const videoLbFrame = document.getElementById('videoLbFrame');
+  const videoLbClose = document.getElementById('videoLbClose');
+  const videoLbPrev = document.getElementById('videoLbPrev');
+  const videoLbNext = document.getElementById('videoLbNext');
+  let currentVideoIndex = 0;
+  let player;
+
+  function onYouTubeIframeAPIReady() {
+    console.log('YouTube IFrame API ready');
+  }
+
+  function getErrorMessage(errorCode, watchUrl) {
+    switch (errorCode) {
+      case 150:
+      case 101:
+        return `Este vídeo não pode ser reproduzido aqui devido a restrições de incorporação. <a href="${watchUrl}" target="_blank">Assista no YouTube</a>.`;
+      case 100:
+        return `Vídeo não encontrado. <a href="${watchUrl}" target="_blank">Tente assistir no YouTube</a>.`;
+      default:
+        return `Erro ao carregar o vídeo (Código: ${errorCode}). <a href="${watchUrl}" target="_blank">Assista no YouTube</a>.`;
+    }
+  }
+
+  function openVideo(i) {
+    currentVideoIndex = i;
+    const videoType = videoSlides[i].dataset.type;
+    const videoId = videoSlides[i].dataset.id;
+    const watchUrl = videoSlides[i].dataset.watchUrl;
+    
+    videoLbFrame.innerHTML = '';
+    videoLb.classList.add('open');
+    videoLbClose.focus();
+
+    if (videoType === 'youtube') {
+      videoLbFrame.innerHTML = `<div id="player-${videoId}" style="width:100%;height:100%;"></div>`;
+      try {
+        player = new YT.Player(`player-${videoId}`, {
+          height: '100%',
+          width: '100%',
+          videoId: videoId,
+          playerVars: {
+            'autoplay': 0,
+            'controls': 1,
+            'rel': 0,
+            'enablejsapi': 1,
+            'fs': 1,
+            'cc_load_policy': 0,
+            'iv_load_policy': 3,
+            'modestbranding': 0
+          },
+          events: {
+            'onReady': (event) => {
+              console.log(`Player ready for video ID: ${videoId}`);
+            },
+            'onError': (event) => {
+              console.error(`YouTube Player Error: ${event.data} for video ID: ${videoId}`);
+              videoLbFrame.innerHTML = `<div class="lb-error">${getErrorMessage(event.data, watchUrl)}</div>`;
+            }
+          }
+        });
+      } catch (e) {
+        console.error(`Failed to initialize YouTube player: ${e.message}`);
+        videoLbFrame.innerHTML = `<div class="lb-error">Erro ao carregar o player de vídeo. <a href="${watchUrl}" target="_blank">Assista no YouTube</a>.</div>`;
+      }
+    } else if (videoType === 'googledrive') {
+      videoLbFrame.innerHTML = `<iframe src="https://drive.google.com/file/d/${videoId}/preview" style="width:100%;height:100%;" allow="autoplay" allowfullscreen></iframe>`;
+    }
+  }
+
+  videoSlides.forEach((slide, i) => {
+    const tile = slide.querySelector('.tile');
+    tile.addEventListener('click', () => openVideo(i));
+    tile.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openVideo(i);
+      }
+    });
+  });
+
+  videoLbClose.addEventListener('click', () => {
+    videoLb.classList.remove('open');
+    videoLbFrame.innerHTML = '';
+    if (player) {
+      player.destroy();
+      player = null;
+    }
+  });
+
+  videoLb.addEventListener('click', (e) => {
+    if (e.target === videoLb) {
+      videoLbClose.click();
+    }
+  });
+
+  videoLbPrev.addEventListener('click', () => {
+    currentVideoIndex = (currentVideoIndex - 1 + videoSlides.length) % videoSlides.length;
+    openVideo(currentVideoIndex);
+  });
+
+  videoLbNext.addEventListener('click', () => {
+    currentVideoIndex = (currentVideoIndex + 1) % videoSlides.length;
+    openVideo(currentVideoIndex);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!videoLb.classList.contains('open')) return;
+    if (e.key === 'Escape') videoLbClose.click();
+    if (e.key === 'ArrowRight') videoLbNext.click();
+    if (e.key === 'ArrowLeft') videoLbPrev.click();
+  });
+
+  window.addEventListener('load', () => {
+    updatePhotoCarousel();
+    updateVideoCarousel();
+    console.log(`Initialized carousels: ${videoSlides.length} video slides, ${photoTrack.children.length} photo slides`);
+  });
+</script>
+</body>
+</html>
